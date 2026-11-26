@@ -1,7 +1,6 @@
 package co.simplon.planet_pulse.controllers;
 
 import co.simplon.planet_pulse.dtos.in.TargetEdit;
-import co.simplon.planet_pulse.entities.Target;
 import co.simplon.planet_pulse.services.TargetService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;

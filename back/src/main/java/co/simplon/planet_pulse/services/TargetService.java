@@ -23,7 +23,7 @@ public class TargetService {
     @Transactional
     public void post(TargetEdit targetInputs){
 
-        Country country = countryRepository.findById(targetInputs.countryId()).orElseThrow();
+        Country country = countryRepository.findByIsoCodeIgnoreCase(targetInputs.countryIsoCode()).orElseThrow();
         // TODO: handle exception in case country is not found
 
         Target target = new Target();

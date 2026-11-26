@@ -7,9 +7,8 @@ import jakarta.validation.constraints.*;
 @MinOneIndicator
 public record TargetEdit (
 
-    @NotNull
-    @Positive
-    Long countryId,
+    @NotBlank(message = "Country ISO code is required")
+    String countryIsoCode,
 
     @NotNull
     @FutureYear
