@@ -3,7 +3,7 @@ import AppComponent from "../AppComponent.js";
 class FormButtonComponent extends AppComponent {
   template() {
     return `
-    <div class= "mb-3 form-submit">
+    <div class= "mb-3 mb-3 form-submit">
 
     <button type="submit" class="btn btn-primary">${this.props.action}</button>
 
