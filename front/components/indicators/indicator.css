@@ -4,3 +4,9 @@ input:invalid {
 input:valid {
   outline: palegreen solid 3px;
 }
+
+#add-indicator-form .form-label,
+#add-indicator-form .col-form-label {
+  width: 14rem;      /* largeur identique pour tous les labels */
+  flex-shrink: 0;
+}
