@@ -7,7 +7,7 @@ class CountryCard extends AppComponent {
             <img class="card-img-top country-flag" data-flag loading="lazy" decoding="async">
             <div class="card-body text-center">
                 <h3 class="card-title h5">
-                    <a class="stretched-link" data-link></a>
+                    <span data-name></span>
                 </h3>
                 <dl class="mb-0">
                     <dt>ISO code</dt>
@@ -15,6 +15,11 @@ class CountryCard extends AppComponent {
                     <dt>Region</dt>
                     <dd class="mb-0" data-region></dd>
                 </dl>
+                <div class="country-actions">
+                    <a class="country-action" data-page="indicators">Indicators</a>
+                    <a class="country-action" data-page="targets">Targets</a>
+                    <a class="country-action" data-page="notes">Notes</a>
+                </div>
             </div>        
         </article>
 
@@ -22,9 +27,11 @@ class CountryCard extends AppComponent {
     }
     afterRender() {
         const { name, code, region, flag } = this.props;
-        const link = this.querySelector("[data-link]");
-        link.textContent = name || "Unknown country";
-        link.href = `./country-detail.html?code=${encodeURIComponent(code)}`;
+        this.querySelector("[data-name]").textContent = name || "Unknown country";
+
+        for (const link of this.querySelectorAll("[data-page]")) {
+            link.href = `./${link.dataset.page}.html?country=${encodeURIComponent(code)}`;
+        }
 
         this.querySelector("[data-code]").textContent = code || "—";
         this.querySelector("[data-region]").textContent = region || "Not available";
