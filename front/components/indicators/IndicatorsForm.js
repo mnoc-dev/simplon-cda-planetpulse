@@ -34,53 +34,7 @@ class IndicatorsForm extends AppComponent {
     };
   }
 
-  /* ANCIEN TEMPLATE (not dynamic)
-  template() {
-    return `
-    <h1>Indicators page</h1>
-
-    <form id="add-indicator-form" class="needs-validation" novalidate was-validated>
-    <div class="mb-3 row input-group has-validation">
-        <label for="inputYear" class="col-auto col-form-label">Indicator year</label>
-    <div class="col-5 col-sm-3">
-      <input type="number" class="form-control" id="inputYear" max=${this.state.inputs.yearMaxValue} required>
-      <div class="invalid-feedback">
-       Year is required
-      </div>
-    </div>
-  </div>
-
-   <fieldset class="d-flex flex-column gap-md-4">
-                <legend>Indicators</legend>
-               <div class="indicator-missing invalid-feedback mb-3">
-  At least one indicator must be set
-</div>
-  <div class="mb-3 md-flex align-items-center gap-3">
-  <label for ="inputCo2" class="form-label" col-md-3><span>${this.state.indicators.co2Emissions}:</span> Co2 emission/tonnes</label>
-  <input type="number" class="form-control" id="co2Emission" min=${this.state.inputs.indicatorMinValue} step="0.01">
-  </div>
-
-          <div class="mb-3 md-flex align-items-center gap-3">
-    <label for"renewableEnergyShare" class="form-label" col-md-3>Renewable Energy Share/percent</label>
-    <input type="number" class="form-control" id="renewableEnergyShare" min="0" max=${this.state.inputs.indicatorMaxValuePercent} step="any" data-percent>
-  </div>
-
-          <div class="mb-3 md-flex align-items-center gap-3">
-    <label for"forestArea" class="form-label" col-md-3>Forest area/percent</label>
-    <input type="number" class="form-control" id="forestArea" min="0" max=${this.state.inputs.indicatorMaxValuePercent} step="any" data-percent>
-  </div>
-
-      <div class="mb-3 md-flex align-items-center gap-3">
-    <label for"pm25Exposure" class="">PM25 exposure/µg/m<sup>3</sup></label>
-    <input type="number" class="form-control" id="pm25Exposure" min=${this.state.inputs.indicatorMinValue} step="0.01">
-  </div>
-
-</fieldset>
-</form>
-         `;
-  }
-  */
-
+ 
   // NOUVEAU TEMPLATE (dynamic)
   template() {
     const { inputs, fields } = this.state;
@@ -134,13 +88,7 @@ class IndicatorsForm extends AppComponent {
     const indicators = this.state.fields.map((f) =>
       document.getElementById(f.id),
     );
-    /* const indicators = [
-      document.getElementById("co2Emission"),
-      document.getElementById("renewableEnergyShare"),
-      document.getElementById("forestArea"),
-      document.getElementById("pm25Exposure"),
-    ];
-    */
+  
     const indicatorMissingFeedback = this.querySelector(".indicator-missing");
 
     // 1. Messages personnalisés, AVANT de calculer la validité
@@ -161,7 +109,6 @@ class IndicatorsForm extends AppComponent {
       }
     });
 
-    // 2. Calculs qui en dépendent
     const hasValue = indicators.some((input) => input.value !== "");
     const allValid = indicators.every((input) => input.checkValidity());
 
@@ -209,8 +156,9 @@ class IndicatorsForm extends AppComponent {
           return;
         }
 
-        // form is valid, can submit data here
+        // form is valid, can submit data herer
         console.log("form submitted successfuly");
+        
       },
       false,
     );
