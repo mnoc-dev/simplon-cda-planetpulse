@@ -3,6 +3,7 @@ package co.simplon.planet_pulse.services;
 import co.simplon.planet_pulse.dtos.in.TargetEdit;
 import co.simplon.planet_pulse.entities.Country;
 import co.simplon.planet_pulse.entities.Target;
+import co.simplon.planet_pulse.exceptions.DuplicateTargetYear;
 import co.simplon.planet_pulse.repositories.CountryRepository;
 import co.simplon.planet_pulse.repositories.TargetRepository;
 import org.springframework.stereotype.Service;
@@ -26,6 +27,11 @@ public class TargetService {
         Country country = countryRepository.findByIsoCodeIgnoreCase(targetInputs.countryIsoCode()).orElseThrow();
         // TODO: handle exception in case country is not found
 
+        if(targetRepository.existsByCountryAndYear(country, targetInputs.targetYear()))
+        {
+            throw new DuplicateTargetYear("Year "+ targetInputs.targetYear() + " is already associated to a target");
+        }
+
         Target target = new Target();
         target.setCountry(country);
         target.setYear(targetInputs.targetYear());
@@ -34,7 +40,6 @@ public class TargetService {
         target.setPm25Exposure(targetInputs.pm25Exposure());
         target.setRenewableEnergyShare(targetInputs.renewableEnergyShare());
 
-        // TODO: handle exception for a country associated to targets with the same year
         targetRepository.save(target);
     }
 }
