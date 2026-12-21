@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 
 
 @RestController
-@CrossOrigin(origins = "http://localhost:5500")
+@CrossOrigin(origins ="${restcountries.front}")
 @RequestMapping("/api/import-countries")
 public class ImportController {
 	
