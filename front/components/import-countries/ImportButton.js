@@ -52,7 +52,7 @@ export default class ImportButton extends AppComponent{
         }
     }
     async runImport(){
-        //simulation of loading import
+        
         try {
             const response = await fetch('http://localhost:8080/api/import-countries', {
                 method: 'POST'
@@ -83,7 +83,7 @@ export default class ImportButton extends AppComponent{
         this.state = {status : 'success'}; //state
         this.updateButtonDisplay(); //DOM
         this.dispatchEvent(new CustomEvent('import-success', {
-            detail: { count : count }//cri
+            detail: { count : count }
         }));
     }
     onImportError(message){

@@ -22,14 +22,14 @@ import tools.jackson.databind.ObjectMapper;
 
 public class ImportService {
 
-	// assignation
+
 	private final CountryRepository countryRepository;
 	private final RegionRepository regionRepository;
 	private final SubregionRepository subregionRepository;
 	private final RestClient restClient;
 	private final ObjectMapper objectMapper;
 
-	// constructor
+
 	public ImportService(CountryRepository countryRepository, RegionRepository regionRepository,
 			SubregionRepository subregionRepository, RestClient.Builder restClient, ObjectMapper objectMapper) {
 		this.countryRepository = countryRepository;
@@ -39,7 +39,7 @@ public class ImportService {
 		this.objectMapper = objectMapper;
 	}
 
-	// Dependencies injection
+	// Configuration injection
 	@Value("${api.restcountries.base-url}")
 	private String baseUrl;
 
@@ -58,9 +58,9 @@ public class ImportService {
 		} else {
 			offsetParam = "";
 		}
-		String buildedUrl = baseUrl + fields + "&limit=100" + offsetParam + "&pretty=1";
+		String builtUrl = baseUrl + fields + "&limit=100" + offsetParam + "&pretty=1";
 
-		return buildedUrl;
+		return builtUrl;
 	}
 
 	// Request HTTP to API Restcountries
@@ -126,8 +126,7 @@ public class ImportService {
     				.filter(CountryDtoIn::isComplete)
     				.toList();
             IO.println("Offset " + offset + " - Pays complets: " + completeCountries.size() + "/" + countries.size());
-    		//Pipeline 
-    	
+   
     		
     		for (CountryDtoIn dto : completeCountries) {
     		    Countries entity = toEntity(dto);

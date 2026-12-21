@@ -3,7 +3,6 @@ package co.simplon.planet_pulse.dtos.in;
 public record CountryDtoIn(NamesDto names, CodesDto codes, FlagDto flag, String region, String subregion, AreaDto area, Long population) {
 
 	// immutable
-	// auto generated constructor and accessor
 	// names in params must match with JSON names
 	
 	public boolean isComplete() {

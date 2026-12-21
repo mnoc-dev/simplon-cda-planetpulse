@@ -17,13 +17,6 @@ public class Countries {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 	
-	public String getUrlFlag() {
-		return urlFlag;
-	}
-
-	public void setUrlFlag(String urlFlag) {
-		this.urlFlag = urlFlag;
-	}
 
 	@Column(name = "iso_code")
 	private String isoCode;
@@ -70,7 +63,23 @@ public class Countries {
 		this.country = country;
 	}
 	
+	public String getUrlFlag() {
+		return urlFlag;
+	}
 
+	public void setUrlFlag(String urlFlag) {
+		this.urlFlag = urlFlag;
+	}
+
+	public Double getAreaKm() {
+		return areaKm;
+	}
+	
+	public void setAreaKm(Double areaKm) {
+		this.areaKm = areaKm;
+		
+		
+	}
 	public Long getPopulation() {
 		return population;
 	}
@@ -79,13 +88,6 @@ public class Countries {
 		this.population = population;
 	}
 
-	public Double getAreaKm() {
-		return areaKm;
-	}
-
-	public void setAreaKm(Double areaKm) {
-		this.areaKm = areaKm;
-	}
 
 	public Subregions getSubregion() {
 	    return subregion;
