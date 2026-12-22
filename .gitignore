@@ -8,6 +8,7 @@ target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 application.properties
+/logs/application.log
 
 ### STS ###
 .apt_generated
@@ -26,3 +27,6 @@ application.properties
 
 ### VS Code ###
 .vscode/
+
+### Database
+/database/tests/

@@ -1,24 +1,31 @@
 import AppComponent from "../AppComponent.js";
 
-class FormButtonComponent extends AppComponent {
-  template() {
-    return `
-    <div class= "mb-3 mb-3 form-submit">
+export default class FormButtonComponent extends AppComponent {
+    template() {
+        return `<div class="d-flex justify-content-end mt-4">
+        <button type="submit" class="btn btn-pp">${this.props.action}</button>
+        </div>
+        `;
+    }
 
-    <button type="submit" class="btn btn-primary">${this.props.action}</button>
+    afterRender() {
+        const styleSheet = new CSSStyleSheet();
 
+        styleSheet.replaceSync(
+            `
+                    .btn-pp {
+                        background-color: var(--green-pp);
+                        color: var(--white-pp);
+                    }
 
-    </div>
+                    .btn-pp:hover {
+                        cursor: pointer;
+                    }
+                    `,
+        );
 
-    `;
-  }
-
-  afterRender() {
-    const button = this.querySelector("button");
-    button.addEventListener("click", () => {
-      /*button.disabled = true;*/
-    });
-  }
+        document.adoptedStyleSheets.push(styleSheet);
+    }
 }
 
 customElements.define("app-form-button", FormButtonComponent);
