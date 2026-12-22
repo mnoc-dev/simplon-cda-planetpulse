@@ -2,7 +2,7 @@ import AppComponent from "../AppComponent.js";
 
 class AppHeader extends AppComponent {
     template() {
-        return /* html */`
+        return /* html */ `
         <header>
             <nav class="navbar navbar-expand-lg px-3 px-md-4 py-3" aria-label="Main navigation">
                 <div class="container-fluid">
@@ -31,4 +31,4 @@ class AppHeader extends AppComponent {
     }
 }
 
-customElements.define('app-header', AppHeader);
+customElements.define("app-header", AppHeader);
