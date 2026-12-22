@@ -8,11 +8,10 @@ import org.springframework.data.jpa.repository.Query;
 import co.simplon.planet_pulse.dtos.CountryListItem;
 import co.simplon.planet_pulse.entities.Countries;
 
-// Access country data in the database.
 public interface CountryListRepository extends JpaRepository<Countries, Long> {
 
-    // Return country names, codes, and flags sorted by name.
-    @Query("select new co.simplon.planet_pulse.dtos.CountryListItem(c.country, c.isoCode, c.urlFlag) "
-            + "from Countries c order by c.country")
+    // Keep countries with missing region data in the list too.
+    @Query("select new co.simplon.planet_pulse.dtos.CountryListItem(c.country, c.isoCode, c.urlFlag, r.region) "
+            + "from Countries c left join c.subregion s left join s.regions r order by c.country")
     List<CountryListItem> findAllForList();
 }

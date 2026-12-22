@@ -1,4 +1,5 @@
 import AppComponent from "../AppComponent.js";
+import { createReportDialog } from "./ReportDialog.js";
 
 class CountryCard extends AppComponent {
     template() {
@@ -19,6 +20,15 @@ class CountryCard extends AppComponent {
                     <a class="country-action" data-page="indicators">Indicators</a>
                     <a class="country-action" data-page="targets">Targets</a>
                     <a class="country-action" data-page="notes">Notes</a>
+                                        <dd><button
+                            type="button"
+                            class="country-action"
+                            data-report
+                            title="Generate AI Report"
+                            aria-label="Generate AI Report"
+                        >
+                        <span aria-hidden="true">✨</span>
+                        </button></dd>
                 </div>
             </div>        
         </article>
@@ -44,6 +54,41 @@ class CountryCard extends AppComponent {
                 flagImage.hidden = true;
             }, { once: true });
             flagImage.src = flag;
+        }
+
+        const reportButton = this.querySelector("[data-report]");
+
+        reportButton.addEventListener("click", () => {
+            this.generateReport();
+        });
+    }
+
+    async generateReport() {
+        const button = this.querySelector("[data-report]");
+        const { status, content } = createReportDialog(this.props);
+
+        button.disabled = true;
+
+        try {
+            const response = await fetch(
+                `http://localhost:5051/api/ai/countries/${encodeURIComponent(this.props.code)}/report-preview`,
+                { method: "POST" }
+            );
+
+            if (!response.ok) {
+                const error = await response.json().catch(() => ({}));
+                throw new Error(error.message || `HTTP ${response.status}`);
+            }
+
+            const report = await response.text();
+
+            content.textContent = report;
+            content.hidden = false;
+            status.textContent = "";
+        } catch (error) {
+            status.textContent = `Unable to generate report: ${error.message}`;
+        } finally {
+            button.disabled = false;
         }
     }
 }
