@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.*;
 import co.simplon.planet_pulse.dtos.out.CountryResponseDto;
 import co.simplon.planet_pulse.services.CountryService;
 
-@CrossOrigin(origins = "http://127.0.0.1:5500")
+@CrossOrigin(origins = "${restcountries.front}")
 @RestController
 @RequestMapping("/api/countries")
 public class CountryController {

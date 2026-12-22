@@ -17,7 +17,7 @@ export default class FormButtonComponent extends AppComponent {
                         background-color: var(--green-pp);
                         color: var(--white-pp);
                     }
-        
+
                     .btn-pp:hover {
                         cursor: pointer;
                     }

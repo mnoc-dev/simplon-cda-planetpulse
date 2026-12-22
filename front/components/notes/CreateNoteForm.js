@@ -6,7 +6,7 @@ export default class CreateNoteForm extends AppComponent{
 
     beforeRender() {
         const params = new URLSearchParams(window.location.search);
-        const countryCode = params.get('country');
+        const countryCode = (params.get('iso_code') || params.get('country') || '').trim().toUpperCase();
         if (countryCode && ISO_COUNTRY_CODE.test(countryCode)) {
             this.state = { countryCode };
         } else {

@@ -54,9 +54,9 @@ export default class ImportButton extends AppComponent{
     async runImport(){
         
         try {
-           const response = await fetch('http://localhost:9090/api/import-countries', {
-  method: 'POST',
-});
+            const response = await fetch('http://localhost:9090/api/import-countries', {
+                method: 'POST'
+            });
 
 
            if (!response.ok) {

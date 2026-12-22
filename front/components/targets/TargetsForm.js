@@ -17,6 +17,7 @@ export default class TargetsFormComponent extends AppComponent {
 
     template() {
         return `
+        <p class="text-body-secondary" data-selected-country></p>
         <form id="add-target-form" class="needs-validation" novalidate>
             <div id="response-feedback" class="alert d-none mt-3" role="alert"></div>
 
@@ -146,6 +147,10 @@ export default class TargetsFormComponent extends AppComponent {
     }
 
     afterRender() {
+        const { iso } = this.state;
+        this.querySelector("[data-selected-country]").textContent = iso
+            ? `Country: ${iso}`
+            : "Select a country from Country list first.";
         const form = document.getElementById("add-target-form");
 
         form.addEventListener(
@@ -278,6 +283,10 @@ export default class TargetsFormComponent extends AppComponent {
     }
 
     async createTargets(targetInputs) {
+        if (this.state.saving) return;
+        const button = this.querySelector('button[type="submit"]');
+        this.state = { ...this.state, saving: true };
+        button.disabled = true;
         const url = "http://localhost:9090/targets";
         const feedback = document.getElementById("response-feedback");
 
@@ -303,6 +312,9 @@ export default class TargetsFormComponent extends AppComponent {
             this.displaySuccess(feedback);
         } catch (error) {
             this.displayErrors(error, feedback);
+        } finally {
+            this.state = { ...this.state, saving: false };
+            button.disabled = false;
         }
     }
 
@@ -314,7 +326,7 @@ export default class TargetsFormComponent extends AppComponent {
         if (response.status >= 500) {
             error.messages.push(messages.errors.unexpected);
         } else {
-            const result = await response.json();
+            const result = await response.json().catch(() => ({}));
 
             if (result.detail) {
                 error.messages.push(result.detail);
@@ -347,7 +359,7 @@ export default class TargetsFormComponent extends AppComponent {
         const list = document.createElement("ul");
         list.classList.add("mb-0");
 
-        const errorMessages = error.messages || [messages.errors.requestFailed];
+        const errorMessages = error.messages || [error.message || messages.errors.requestFailed];
 
         for (const message of errorMessages) {
             const item = document.createElement("li");
@@ -368,6 +380,13 @@ export default class TargetsFormComponent extends AppComponent {
         event.preventDefault();
         event.stopPropagation();
 
+        if (!/^[A-Za-z]{2}$/.test(this.state.iso || "")) {
+            const feedback = this.querySelector("#response-feedback");
+            feedback.textContent = "";
+            this.displayErrors({ messages: ["Select a country from Country list first."] }, feedback);
+            return;
+        }
+
         // Front-end validation
         if (!this.validateForm(form)) {
             return;
@@ -376,13 +395,18 @@ export default class TargetsFormComponent extends AppComponent {
         // Persist targets
         const formData = new FormData(form);
 
+        const numberOrNull = (field) => {
+            const value = formData.get(field);
+            return value === "" || value === null ? null : Number(value);
+        };
+
         const targetInputs = {
             countryIsoCode: this.state.iso,
-            targetYear: formData.get("targetYear"),
-            co2Emissions: formData.get("co2Emissions"),
-            forestArea: formData.get("forestArea"),
-            renewableEnergyShare: formData.get("renewableEnergyShare"),
-            pm25Exposure: formData.get("pm25Exposure"),
+            targetYear: numberOrNull("targetYear"),
+            co2Emissions: numberOrNull("co2Emissions"),
+            forestArea: numberOrNull("forestArea"),
+            renewableEnergyShare: numberOrNull("renewableEnergyShare"),
+            pm25Exposure: numberOrNull("pm25Exposure"),
         };
 
         this.createTargets(targetInputs);

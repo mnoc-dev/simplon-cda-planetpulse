@@ -3,7 +3,9 @@ import "../buttons/FormButton.js";
 
 class IndicatorsForm extends AppComponent {
   beforeRender() {
+    const params = new URLSearchParams(window.location.search);
     this.state = {
+      iso: params.get("iso_code"),
       fields: [
         {
           id: "co2Emission",
@@ -44,7 +46,9 @@ class IndicatorsForm extends AppComponent {
     <div class ="row justify-content-center">
     <div class="col-12 col-md-8 col-lg-6">
       <h1>Indicators page</h1>
+      <p class="text-body-secondary" data-selected-country></p>
 
+      <div class="alert d-none" data-feedback role="status" aria-live="polite"></div>
       <form id="add-indicator-form" class="needs-validation" novalidate>
        
 
@@ -138,6 +142,10 @@ class IndicatorsForm extends AppComponent {
   }
 
   afterRender() {
+    const { iso } = this.state;
+    this.querySelector("[data-selected-country]").textContent = iso
+      ? `Country: ${iso}`
+      : "Select a country from Country list first.";
     this.#handleIndicators();
 
     const form = document.getElementById("add-indicator-form");
@@ -156,14 +164,63 @@ class IndicatorsForm extends AppComponent {
           return;
         }
 
-        // form is valid, can submit data herer
-        console.log("form submitted successfuly");
+        this.saveIndicators(form);
         
       },
       false,
     );
     this.attachChild(form, "app-form-button", { action: "Add" });
   }
+
+  async saveIndicators(form) {
+    if (this.state.saving) return;
+    const feedback = this.querySelector("[data-feedback]");
+    const showMessage = (message, success = false) => {
+      feedback.className = `alert ${success ? "alert-success" : "alert-danger"}`;
+      feedback.textContent = message;
+    };
+    if (!/^[A-Za-z]{2}$/.test(this.state.iso || "")) {
+      showMessage("Select a country from Country list first.");
+      return;
+    }
+
+    const payload = {
+      countryIsoCode: this.state.iso,
+      year: Number(this.querySelector("#inputYear").value)
+    };
+    for (const field of this.state.fields) {
+      const value = this.querySelector(`#${field.id}`).value;
+      payload[field.id] = value === "" ? null : Number(value);
+    }
+
+    const button = form.querySelector('button[type="submit"]');
+    this.state = { ...this.state, saving: true };
+    button.disabled = true;
+    feedback.className = "alert alert-info";
+    feedback.textContent = "Saving indicators…";
+    try {
+      const response = await fetch("http://localhost:9090/indicators", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (!response.ok) {
+        const error = await response.json().catch(() => ({}));
+        const details = Object.values(error.errors || {}).join(" ");
+        throw new Error(details || error.detail || error.message || `HTTP ${response.status}`);
+      }
+      form.reset();
+      form.classList.remove("was-validated");
+      this.querySelector(".indicator-missing").style.display = "none";
+      showMessage("Indicators saved successfully.", true);
+    } catch (error) {
+      showMessage(`Unable to save indicators: ${error.message}`);
+    } finally {
+      this.state = { ...this.state, saving: false };
+      button.disabled = false;
+    }
+  }
+
 
   #handleIndicators() {
     const parent = this.querySelector("#add-indicator-form");

@@ -15,6 +15,6 @@ public class FutureYearValidator implements ConstraintValidator<FutureYear, Inte
 
     @Override
     public boolean isValid(Integer targetYear, ConstraintValidatorContext context) {
-        return targetYear > LocalDate.now().getYear();
+        return targetYear == null || targetYear > LocalDate.now().getYear();
     }
 }

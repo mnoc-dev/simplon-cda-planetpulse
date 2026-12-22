@@ -1,16 +1,7 @@
-<<<<<<< HEAD
-database/tests
-front/data
+/database/tests
+/front/data/
+/front/assets/flags/
 
-HELP.md
-target/
-.mvn/wrapper/maven-wrapper.jar
-!/src/main//target/
-!/src/test//target/
-application.properties
-
-STS
-=======
 HELP.md
 target/
 .mvn/wrapper/maven-wrapper.jar
@@ -20,7 +11,6 @@ application.properties
 /logs/application.log
 
 ### STS ###
->>>>>>> slice/countries-entities
 .apt_generated
 .classpath
 .factorypath
@@ -29,23 +19,14 @@ application.properties
 .springBeans
 .sts4-cache
 
-<<<<<<< HEAD
-IntelliJ IDEA
-=======
 ### IntelliJ IDEA ###
->>>>>>> slice/countries-entities
 .idea
 *.iws
 *.iml
 *.ipr
 
-<<<<<<< HEAD
-VS Code
-.vscode/
-=======
 ### VS Code ###
 .vscode/
 
 ### Database
 /database/tests/
->>>>>>> slice/countries-entities

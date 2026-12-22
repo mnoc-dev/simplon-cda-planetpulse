@@ -8,6 +8,7 @@ import jakarta.validation.constraints.*;
 public record TargetEdit (
 
     @NotBlank(message = "Country ISO code is required")
+    @Pattern(regexp = "[A-Za-z]{2}", message = "Country ISO code must contain two letters")
     String countryIsoCode,
 
     @NotNull(message = "Target year is required")

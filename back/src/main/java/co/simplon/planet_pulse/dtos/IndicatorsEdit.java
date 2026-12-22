@@ -7,13 +7,15 @@ import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 
 public record IndicatorsEdit(
 		@NotNull(message = "year must be required")
 		Integer year,
 		
-		@NotNull(message = "Country is required")
-        Integer idCountry,
+		@NotBlank(message = "Country ISO code is required")
+        @Pattern(regexp = "[A-Za-z]{2}", message = "Country ISO code must contain two letters")
+        String countryIsoCode,
         
         @DecimalMin("0.01")
 		BigDecimal co2Emission,
