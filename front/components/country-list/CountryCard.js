@@ -39,8 +39,19 @@ class CountryCard extends AppComponent {
         const { name, code, region, flag } = this.props;
         this.querySelector("[data-name]").textContent = name || "Unknown country";
 
+        const formPages = {
+            indicators: "../../pages/indicators/indicators.html",
+            targets: "../../pages/add-targets.html"
+        };
         for (const link of this.querySelectorAll("[data-page]")) {
-            link.href = `./${link.dataset.page}.html?country=${encodeURIComponent(code)}`;
+            const page = formPages[link.dataset.page];
+            if (!page) {
+                link.href = `./${link.dataset.page}.html?country=${encodeURIComponent(code)}`;
+                continue;
+            }
+            const url = new URL(page, import.meta.url);
+            url.searchParams.set("iso_code", code);
+            link.href = url.href;
         }
 
         this.querySelector("[data-code]").textContent = code || "—";
@@ -71,7 +82,7 @@ class CountryCard extends AppComponent {
 
         try {
             const response = await fetch(
-                `http://localhost:5051/api/ai/countries/${encodeURIComponent(this.props.code)}/report-preview`,
+                `http://localhost:5051/api/ai/countries/${encodeURIComponent(this.props.code)}/report`,
                 { method: "POST" }
             );
 

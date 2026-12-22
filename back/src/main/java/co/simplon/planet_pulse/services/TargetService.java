@@ -7,6 +7,7 @@ import co.simplon.planet_pulse.dtos.in.TargetEdit;
 import co.simplon.planet_pulse.entities.Countries;
 import co.simplon.planet_pulse.entities.Target;
 import co.simplon.planet_pulse.exceptions.DuplicateTargetYear;
+import co.simplon.planet_pulse.exceptions.ResourceNotFoundException;
 import co.simplon.planet_pulse.repositories.CountryRepository;
 import co.simplon.planet_pulse.repositories.TargetRepository;
 
@@ -25,8 +26,8 @@ public class TargetService {
     @Transactional
     public void post(TargetEdit targetInputs){
 
-        Countries country = countryRepository.findByIsoCodeIgnoreCase(targetInputs.countryIsoCode()).orElseThrow();
-        // TODO: handle exception in case country is not found
+        Countries country = countryRepository.findByIsoCodeIgnoreCase(targetInputs.countryIsoCode().trim())
+                .orElseThrow(() -> new ResourceNotFoundException("Country"));
 
         if(targetRepository.existsByCountryAndYear(country, targetInputs.targetYear()))
         {

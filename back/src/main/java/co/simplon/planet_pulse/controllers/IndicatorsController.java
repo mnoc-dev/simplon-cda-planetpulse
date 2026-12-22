@@ -17,7 +17,7 @@ import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/indicators")
-@CrossOrigin("*")
+@CrossOrigin(origins = "${restcountries.front}")
 public class IndicatorsController {
 
 	private final IndicatorsService service;
