@@ -17,6 +17,7 @@ target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 application.properties
+/logs/application.log
 
 ### STS ###
 >>>>>>> slice/countries-entities
@@ -44,4 +45,7 @@ VS Code
 =======
 ### VS Code ###
 .vscode/
+
+### Database
+/database/tests/
 >>>>>>> slice/countries-entities
