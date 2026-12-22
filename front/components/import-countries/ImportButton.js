@@ -2,25 +2,43 @@ import AppComponent from "../AppComponent.js";
 
 export default class ImportButton extends AppComponent{
     beforeRender(){
-        this.state = {
-            status: 'idle'
-        };
-    }
+    this.state = {
+        status: 'idle',
+        count: null
+    };
+}
     template() {
         return `
-        <button type="button" class="theme-success btn-solid btn-styled rounded-pill">
+        <button type="button" class="btn btn-success">
         IMPORT COUNTRIES
         </button>
         `;
     }
-    afterRender(){
-        const button = this.querySelector('button'); 
-        //querySelector looks for the first ocurrence 'button' in the scope
-        if (button) {
-            button.addEventListener('click', () => {
-                // if the event pop, do the function after 'click'
-                this.handleClick();
-            });
+    async afterRender(){
+    const button = this.querySelector('button');
+    if (button) {
+        button.addEventListener('click', () => {
+            this.handleClick();
+        });
+    }
+
+    // 1) Applique l'état initial (idle) immédiatement
+    this.updateButtonDisplay();
+
+    // 2) Demande le vrai nombre au backend
+    try {
+        const response = await fetch('http://localhost:9090/api/import-countries/count');
+        if (response.ok) {
+            const count = await response.json();
+            if (count > 0) {
+                this.state = { status: 'success', count: count };
+            } else {
+                this.state = { status: 'idle', count: null };
+            }
+            this.updateButtonDisplay();
+        }
+        } catch (e) {
+        console.error('Erreur count:', e);
         }
     }
 
@@ -34,21 +52,21 @@ export default class ImportButton extends AppComponent{
         this.updateButtonDisplay();
 
         this.runImport();
-        }
+    }
     
     updateButtonDisplay(){
-        const button = this.querySelector('button');
-        const status = this.state.status;
+            const button = this.querySelector('button');
+            const status = this.state.status;
+            const count = this.state.count;
 
         if (status === 'loading') {
             button.disabled = true;
             button.textContent = 'Import in process...';
-        }else if (status === 'success') {
+        } else if (status === 'success') {
             button.disabled = true;
-            button.textContent = 'Imported.';
-        }else{
+            button.textContent = 'Successfully imported.';
+        } else {
             button.disabled = false;
-            button.textContent = 'Click here to import countries';
         }
     }
     async runImport(){
@@ -80,12 +98,12 @@ export default class ImportButton extends AppComponent{
     }
 
     onImportSuccess(count){
-        this.state = {status : 'success'}; //state
-        this.updateButtonDisplay(); //DOM
-        this.dispatchEvent(new CustomEvent('import-success', {
-            detail: { count : count }
-        }));
-    }
+    this.state = {status : 'success', count: count};
+    this.updateButtonDisplay();
+    this.dispatchEvent(new CustomEvent('import-success', {
+        detail: { count }
+    }));
+}
     onImportError(message){
         this.state = {status : 'error'};
         this.updateButtonDisplay();

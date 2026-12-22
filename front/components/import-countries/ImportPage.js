@@ -10,13 +10,25 @@ export default class ImportPage extends AppComponent{
         <import-message></import-message>
         `;
     }
-    afterRender(){
+    async afterRender(){
         const button = this.querySelector('import-button');
         const message = this.querySelector('import-message');
-
+        
+        try {
+        const response = await fetch('http://localhost:9090/api/import-countries/count');
+            if (response.ok) {
+                const count = await response.json();
+                if (count > 0) {
+                    message.show(`${count} imported countries`, 'success');
+                }
+            }
+            } catch (e) {
+                console.error('Erreur count:', e);
+            }
+    
         button.addEventListener('import-success',(e) => {
             const count = e.detail.count;
-            message.show(`${count} imported countries`, 'success');
+            message.show(`${count} imported countries.`, 'success');
         });
         
         button.addEventListener('import-error', (e) => {
@@ -24,7 +36,5 @@ export default class ImportPage extends AppComponent{
             message.show(`Erreur : ${error}`, 'error');
         });    
     }
-
-
 }
 customElements.define('import-page', ImportPage);
