@@ -1,0 +1,40 @@
+/* Keep the import page light, regardless of the browser's preferred theme. */
+html {
+    color-scheme: light;
+}
+
+body.import-countries-page {
+    background-color: #fff;
+    color: #111;
+}
+
+.import-countries-page import-page {
+    display: block;
+}
+
+.import-countries-page import-page h1 {
+    color: #111;
+    font-weight: 400;
+}
+
+/* Explicit colors keep import feedback readable with the page's Bootstrap theme. */
+.import-countries-page import-message .alert {
+    margin-top: 16px;
+    padding: 16px 20px;
+    border: 1px solid;
+    border-radius: 8px;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.import-countries-page import-message .alert-success {
+    background: #e8f5ed;
+    color: #14532d;
+    border-color: #9bd2ae;
+}
+
+.import-countries-page import-message .alert-danger {
+    background: #fcebea;
+    color: #842029;
+    border-color: #efb1b8;
+}
