@@ -6,7 +6,8 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
-@CrossOrigin(origins = {"*"})@RestController
+@CrossOrigin(origins ="${restcountries.front}")
+@RestController
 @RequestMapping("/targets")
 public class TargetController {
 

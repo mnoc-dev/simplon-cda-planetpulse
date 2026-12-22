@@ -1,13 +1,14 @@
 package co.simplon.planet_pulse.services;
 
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import co.simplon.planet_pulse.dtos.in.TargetEdit;
-import co.simplon.planet_pulse.entities.Country;
+import co.simplon.planet_pulse.entities.Countries;
 import co.simplon.planet_pulse.entities.Target;
 import co.simplon.planet_pulse.exceptions.DuplicateTargetYear;
 import co.simplon.planet_pulse.repositories.CountryRepository;
 import co.simplon.planet_pulse.repositories.TargetRepository;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @Transactional(readOnly = true)
@@ -24,7 +25,7 @@ public class TargetService {
     @Transactional
     public void post(TargetEdit targetInputs){
 
-        Country country = countryRepository.findByIsoCodeIgnoreCase(targetInputs.countryIsoCode()).orElseThrow();
+        Countries country = countryRepository.findByIsoCodeIgnoreCase(targetInputs.countryIsoCode()).orElseThrow();
         // TODO: handle exception in case country is not found
 
         if(targetRepository.existsByCountryAndYear(country, targetInputs.targetYear()))

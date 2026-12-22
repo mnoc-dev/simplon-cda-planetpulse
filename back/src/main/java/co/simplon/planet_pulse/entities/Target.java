@@ -1,7 +1,15 @@
 package co.simplon.planet_pulse.entities;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
-import jakarta.persistence.*;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "t_targets")
@@ -29,7 +37,7 @@ public class Target {
     @ManyToOne
     @JoinColumn(name = "id_country", referencedColumnName = "id")
     @JsonBackReference
-    private Country country;
+    private Countries country;
 
     public Target() {
     }
@@ -58,7 +66,7 @@ public class Target {
         return renewableEnergyShare;
     }
 
-    public Country getCountry() {
+    public Countries getCountry() {
         return country;
     }
 
@@ -82,7 +90,7 @@ public class Target {
         this.renewableEnergyShare = renewableEnergyShare;
     }
 
-    public void setCountry(Country country) {
+    public void setCountry(Countries country) {
         this.country = country;
     }
 }
