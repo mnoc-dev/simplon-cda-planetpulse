@@ -73,4 +73,21 @@ public class GlobalControllerAdvice extends ResponseEntityExceptionHandler {
         }
         return super.handleExceptionInternal(ex, details, headers, status, request);
     }
+
+    @ExceptionHandler(DuplicateTargetYear.class)
+    public ResponseEntity<Object> handleDuplicateTargetYear(
+            DuplicateTargetYear ex, WebRequest request) {
+
+        ProblemDetail details = ProblemDetail.forStatus(HttpStatus.CONFLICT);
+        details.setDetail(ex.getMessage());
+
+        return super.handleExceptionInternal(
+                ex,
+                details,
+                new HttpHeaders(),
+                HttpStatus.CONFLICT,
+                request
+        );
+    }
+
 }
