@@ -199,7 +199,7 @@ class IndicatorsForm extends AppComponent {
     feedback.className = "alert alert-info";
     feedback.textContent = "Saving indicators…";
     try {
-      const response = await fetch("http://localhost:5051/indicators", {
+      const response = await fetch("http://localhost:9090/indicators", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)

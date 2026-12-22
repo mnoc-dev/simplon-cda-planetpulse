@@ -287,7 +287,7 @@ export default class TargetsFormComponent extends AppComponent {
         const button = this.querySelector('button[type="submit"]');
         this.state = { ...this.state, saving: true };
         button.disabled = true;
-        const url = "http://localhost:5051/targets";
+        const url = "http://localhost:9090/targets";
         const feedback = document.getElementById("response-feedback");
 
         feedback.classList.add("d-none");

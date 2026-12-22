@@ -83,7 +83,7 @@ class CountryCard extends AppComponent {
 
         try {
             const response = await fetch(
-                `http://localhost:5051/api/ai/countries/${encodeURIComponent(this.props.code)}/report`,
+                `http://localhost:9090/api/ai/countries/${encodeURIComponent(this.props.code)}/report`,
                 { method: "POST" }
             );
 

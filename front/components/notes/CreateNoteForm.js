@@ -60,7 +60,7 @@ export default class CreateNoteForm extends AppComponent{
 
     try {
         const response = await fetch(
-            `http://localhost:5051/api/countries/${this.state.countryCode}`
+            `http://localhost:9090/api/countries/${this.state.countryCode}`
         );
 
         if (!response.ok) {
@@ -138,7 +138,7 @@ export default class CreateNoteForm extends AppComponent{
         };
         console.log('Form is valid', noteData);
 
-        fetch('http://localhost:5051/api/notes', {
+        fetch('http://localhost:9090/api/notes', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

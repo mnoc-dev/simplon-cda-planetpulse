@@ -73,7 +73,7 @@ class CountryList extends AppComponent {
         this.querySelector("[data-pagination]").hidden = true;
 
         try {
-            const response = await fetch("http://localhost:5051/api/countries");
+            const response = await fetch("http://localhost:9090/api/countries");
             if (!response.ok) {
                 throw new Error(`HTTP ${response.status}`);
             }
