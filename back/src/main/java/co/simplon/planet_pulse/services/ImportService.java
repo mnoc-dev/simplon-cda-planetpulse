@@ -141,5 +141,10 @@ public class ImportService {
     	IO.println("Pays importés : " + imported);
         return new CountryDtoOut(imported);
     }
+	
+	@Transactional(readOnly = true)
+	public long countCountries() {
+	    return countryRepository.count();
 
+	}
 }

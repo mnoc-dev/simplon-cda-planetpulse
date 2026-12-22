@@ -14,15 +14,14 @@ import org.springframework.web.bind.annotation.RestController;
 import co.simplon.planet_pulse.dtos.out.CountryDtoOut;
 import co.simplon.planet_pulse.services.ImportService;
 
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
+
 
 
 
 
 @RestController
-@CrossOrigin(origins ="${restcountries.front}")
 @RequestMapping("/api/import-countries")
+@CrossOrigin(origins="http://127.0.0.1:5500")
 public class ImportController {
 	
 	private final ImportService service;
@@ -38,5 +37,9 @@ public class ImportController {
 		return service.importCountries();
 	}
 	
-
+	
+	@GetMapping("/count")
+    public long count() {
+        return service.countCountries();
+    }
 }
