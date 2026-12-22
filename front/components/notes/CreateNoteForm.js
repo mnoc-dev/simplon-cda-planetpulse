@@ -20,6 +20,10 @@ export default class CreateNoteForm extends AppComponent{
         }
         return`
             <form id="note-form" novalidate>
+            <div id="country-info" class="d-flex align-items-center gap-2 mb-4">
+            <span>Loading country...</span>
+            </div>
+            <div id="note-message" role="status" aria-live="polite"></div> <!-- This div will be used to display messages to the user, such as success or error messages. -->
                 <p> Fields marked with <span aria-hidden="true" class="text-danger">*</span> are required</p>
                 <div class="mb-3">
                     <label for="note-title" class="form-label">Title<span aria-hidden="true" class="text-danger">*</span></label>
@@ -46,11 +50,48 @@ export default class CreateNoteForm extends AppComponent{
                     </div>
                     <div id="note-content-help" class="form-text">Content must be between 1 and 10,000 characters</div>
                 </div>
-                <button type="submit" class="btn btn-primary">Create note</button>
+                <button type="submit" class="btn btn-primary" disabled>Create note</button>
             </form>`
         
     }
+    async #loadCountry() {
+    const countryInfo = this.querySelector('#country-info');
+    const submitButton = this.querySelector('#note-form button[type="submit"]');
 
+    try {
+        const response = await fetch(
+            `http://localhost:9090/api/countries/${this.state.countryCode}`
+        );
+
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        const country = await response.json();
+
+        // Store the country data
+        this.state.country = country;
+
+        // Display the country flag
+        const flag = document.createElement('img');
+        flag.src = country.urlFlag;
+        flag.alt = `Flag of ${country.country}`;
+        flag.width = 40;
+
+        const countryName = document.createElement('span');
+        countryName.textContent = country.country;
+
+        countryInfo.replaceChildren(flag, countryName);
+
+        // Enable the submit button
+        submitButton.disabled = false;
+
+    } catch (error) {
+        console.error('Error loading country:', error);
+        countryInfo.textContent = 'Unable to load country information.';
+        countryInfo.classList.add('text-danger');
+    }
+    }
     #todayAsIsoDate() {
         const today = new Date();
         const year = today.getFullYear();
@@ -66,6 +107,8 @@ export default class CreateNoteForm extends AppComponent{
 
         this.querySelector('#note-date').value = this.#todayAsIsoDate();
 
+        this.#loadCountry(); // Load country information after rendering the form
+
         const form = this.querySelector('#note-form');
         form.addEventListener('submit',(event) => {
             this.#handleFormSubmit(event);        
@@ -74,7 +117,12 @@ export default class CreateNoteForm extends AppComponent{
 
     #handleFormSubmit(event) {
         const form = event.currentTarget;
+        const noteMessage = this.querySelector('#note-message');
+        noteMessage.textContent = ''; // Clear any previous messages
         event.preventDefault(); // Prevent the default form submission
+        if (!this.state.country) {
+            return;
+        }
 
         form.classList.add('was-validated');
         if (!form.checkValidity()) {
@@ -84,12 +132,40 @@ export default class CreateNoteForm extends AppComponent{
         const formData = new FormData(form);
         const noteData = {
             title: formData.get('title'),
-            date: formData.get('date'),
+            dateReport: formData.get('date'),
             content: formData.get('content'),
-            countryCode: this.state.countryCode
+            idCountry: this.state.country.id
         };
         console.log('Form is valid', noteData);
-        //TODO Here i will send the noteData to backend (fetch API call)
-}
+
+        fetch('http://localhost:9090/api/notes', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify(noteData)
+        })
+        .then(response => {
+            console.log('HTTP status:', response.status); // Log the HTTP status code
+            console.log(response); // Log the entire response object
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            return response.json();
+        })
+        .then(data => { // Handle the response data
+        console.log('Note created:', data);
+        noteMessage.textContent = 'Note created successfully!';
+        noteMessage.classList.remove('text-danger');
+        noteMessage.classList.add('text-success');
+        })
+        .catch(error => { // Handle any errors that occurred during the fetch
+        console.error('Error creating note:', error);
+        noteMessage.textContent = 'Error creating note.';
+        noteMessage.classList.remove('text-success');
+        noteMessage.classList.add('text-danger');
+        });
+    }
 }
 customElements.define('create-note-form', CreateNoteForm);
