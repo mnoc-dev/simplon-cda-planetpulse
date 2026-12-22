@@ -13,33 +13,28 @@ export default class ImportPage extends AppComponent{
     async afterRender(){
         const button = this.querySelector('import-button');
         const message = this.querySelector('import-message');
-
-
-        try {
-        const response = await fetch('http://localhost:8080/api/countries/count');
-        if (response.ok) {
-            const count = await response.json();
-            if (count > 0) {
-                message.show(`${count} countries`, 'success');
-            }
-        }
-        } catch {
         
-        }
-
-        button.addEventListener('import-success',(e) =>{
+        try {
+        const response = await fetch('http://localhost:9090/api/import-countries/count');
+            if (response.ok) {
+                const count = await response.json();
+                if (count > 0) {
+                    message.show(`${count} imported countries`, 'success');
+                }
+            }
+            } catch (e) {
+                console.error('Erreur count:', e);
+            }
+    
+        button.addEventListener('import-success',(e) => {
             const count = e.detail.count;
-            message.show(`${count} imported countries`, 'success');
+            message.show(`${count} imported countries.`, 'success');
         });
-
-
         
         button.addEventListener('import-error', (e) => {
             const error = e.detail.message;
             message.show(`Erreur : ${error}`, 'error');
         });    
     }
-
-
 }
 customElements.define('import-page', ImportPage);

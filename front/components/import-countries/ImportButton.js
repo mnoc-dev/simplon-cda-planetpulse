@@ -27,7 +27,7 @@ export default class ImportButton extends AppComponent{
 
     // 2) Demande le vrai nombre au backend
     try {
-        const response = await fetch('http://localhost:8080/api/import-countries/count');
+        const response = await fetch('http://localhost:9090/api/import-countries/count');
         if (response.ok) {
             const count = await response.json();
             if (count > 0) {
@@ -55,25 +55,24 @@ export default class ImportButton extends AppComponent{
     }
     
     updateButtonDisplay(){
-        const button = this.querySelector('button');
-        const status = this.state.status;
-        const count = this.state.count;
+            const button = this.querySelector('button');
+            const status = this.state.status;
+            const count = this.state.count;
 
         if (status === 'loading') {
             button.disabled = true;
             button.textContent = 'Import in process...';
-        }else if (status === 'success') {
+        } else if (status === 'success') {
             button.disabled = true;
-            button.textContent = `${count} Imported.`;
-        }else{
+            button.textContent = 'Successfully imported.';
+        } else {
             button.disabled = false;
-            button.textContent = 'Click here to import countries';
         }
     }
     async runImport(){
         
         try {
-            const response = await fetch('http://localhost:8080/api/import-countries', {
+            const response = await fetch('http://localhost:9090/api/import-countries', {
                 method: 'POST'
             });
 
