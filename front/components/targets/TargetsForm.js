@@ -278,7 +278,7 @@ export default class TargetsFormComponent extends AppComponent {
     }
 
     async createTargets(targetInputs) {
-        const url = "http://localhost:8080/targets";
+        const url = "http://localhost:9090/targets";
         const feedback = document.getElementById("response-feedback");
 
         feedback.classList.add("d-none");
