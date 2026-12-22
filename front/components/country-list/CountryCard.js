@@ -41,7 +41,8 @@ class CountryCard extends AppComponent {
 
         const formPages = {
             indicators: "../../pages/indicators/indicators.html",
-            targets: "../../pages/add-targets.html"
+            targets: "../../pages/add-targets.html",
+            notes: "../../pages/notes.html"
         };
         for (const link of this.querySelectorAll("[data-page]")) {
             const page = formPages[link.dataset.page];

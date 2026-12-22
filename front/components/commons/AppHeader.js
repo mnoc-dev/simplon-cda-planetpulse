@@ -3,9 +3,13 @@ import AppComponent from "../AppComponent.js";
 const countryListUrl = new URL("../../pages/country-list.html", import.meta.url).href;
 const indicatorsUrl = new URL("../../pages/indicators/indicators.html", import.meta.url).href;
 const targetsUrl = new URL("../../pages/add-targets.html", import.meta.url);
+const notesUrl = new URL("../../pages/notes.html", import.meta.url);
 const searchParams = new URLSearchParams(window.location.search);
 const countryCode = searchParams.get("iso_code") || searchParams.get("country");
-if (countryCode) targetsUrl.searchParams.set("iso_code", countryCode);
+if (countryCode) {
+    targetsUrl.searchParams.set("iso_code", countryCode);
+    notesUrl.searchParams.set("iso_code", countryCode);
+}
 const imagesUrl = new URL("../../assets/images/", import.meta.url);
 
 class AppHeader extends AppComponent {
@@ -28,7 +32,7 @@ class AppHeader extends AppComponent {
                             <li class="nav-item"><a class="nav-link" href="${countryListUrl}">Country list</a></li>
                             <li class="nav-item"><a class="nav-link" href="${indicatorsUrl}">Indicators</a></li>
                             <li class="nav-item"><a class="nav-link" href="${targetsUrl.href}">Targets</a></li>
-                            <li class="nav-item"><span class="nav-link disabled" aria-disabled="true" title="Notes page is not available yet">Notes</span></li>
+                            <li class="nav-item"><a class="nav-link" href="${notesUrl.href}">Notes</a></li>
                             <li class="nav-item"><span class="nav-link disabled" aria-disabled="true" title="Generate a report from a country card">Report</span></li>
                         </ul>
                     </div>
