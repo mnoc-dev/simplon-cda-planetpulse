@@ -42,7 +42,7 @@ public class CountryReportDataService {
                 .stream().filter(this::hasTargets).toList();
 
         if (measurements.isEmpty() && objectives.isEmpty()) {
-            throw new ResponseStatusException(HttpStatus.UNPROCESSABLE_ENTITY,
+            throw new ResponseStatusException(HttpStatus.UNPROCESSABLE_CONTENT,
                     "No environmental indicators or targets are recorded for this country. Add data before generating a report.");
         }
 
